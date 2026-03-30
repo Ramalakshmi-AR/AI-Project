@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .darkmode{
+            background-color: black;
+            color:white;
+        }
+        </style>
+</head>
+<body>
+    <h1>Day 10 Javascript</h1>
+    <button id="myBtn">Click</button><br><br>
+    <button id="btn">Submit</button>
+    <p id="message">Text</p><br>
+
+    <input type="text" id="inputBox" placeholder="Type something...">
+<p id="keyInfo"></p>
+<br>
+<div id="hoverBox" style="width: 200px; height: 100px; background: lightgray;">Hover over me</div>
+   <br><br> <form id="myForm">
+<input type="text" id="nameInput" placeholder="Enter Name">
+<button type="submit">Submit</button>
+
+
+</form>
+<p id="result"></p>
+    <button id="themeToggle">Toggle</button>
+
+    <textarea id="textInput" rows="30" cols="30" placeholder="type here"></textarea>
+    <p>Character Count:<span id="charCount">0</span>
+
+        <img id="carousel" src="nature1.jpg">
+        <button id="prev">Previous</button>
+        <button id="next">Next</button>
+    
+    <script>
+        // document.getElementById("myBtn").addEventListener("click",function(){
+        //     alert("You clicked the button");
+        // });
+
+        function greet(){
+            alert("hello");
+        }
+
+        document.getElementById("myBtn").addEventListener("click",greet);
+        setTimeout(() => {
+            document.getElementById("myBtn").removeEventListener("click",greet);
+        },5000);
+
+        document.getElementById("btn").addEventListener("click",function(){
+            document.getElementById("message").innerText="Text Changed";
+        });
+
+        document.getElementById("inputBox").addEventListener("keyup",function(event){
+            document.getElementById("keyInfo").innerText="KeyPressed:"+event.key
+        });
+
+
+        let box = document.getElementById("hoverBox");
+box.addEventListener("mouseover", function() { box.style.backgroundColor = "yellow";
+});
+// box.addEventListener("mouseout", function() { box.style.backgroundColor = "lightgray";
+// });
+
+
+document.getElementById("myForm").addEventListener("submit",
+function(event) { 
+    event.preventDefault();
+let name = document.getElementById("nameInput").value; document.getElementById("result").innerText = "Hello, " + name + "!";
+});
+
+
+document.getElementById("themeToggle").addEventListener("click",function(){
+    document.body.classList.toggle("darkmode");
+});
+
+document.getElementById("textInput").addEventListener("input",function(){
+    document.getElementById("charCount").innerHTML=this.value.length;
+});
+
+
+let images=["nat1.jpg","nat2.jpg","nat3.jpg"];
+let index=0;
+document.getElementById("next").addEventListener("click",function(){
+   index=(index+1) % images.length;
+       document.getElementById("carousel").src=images[index];
+});
+
+document.getElementById("prev").addEventListener("click",function(){
+    index=(index+1)% images.length;
+    document.getElementById("carousel").src=images[index];
+
+})
+        </script>
+</body>
+</html>
